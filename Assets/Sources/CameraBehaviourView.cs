@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using PrimeTween;
+using UnityEngine;
 using UnityEngine.UI;
 
 public class CameraBehaviourView : MonoBehaviour
@@ -21,6 +22,12 @@ public class CameraBehaviourView : MonoBehaviour
 
     private void ApplyState(CameraBehaviour.CameraState state)
     {
+        Tween.Custom(
+            RenderSettings.ambientIntensity,
+            state == CameraBehaviour.CameraState.CloseUp ? 0.8f : 0.2f,
+            duration: 0.6f,
+            onValueChange: value => RenderSettings.ambientIntensity = value);
+
         var zoomedOut = state == CameraBehaviour.CameraState.ZoomedOut;
 
         _zoomInAnimator.SetBool(ANIMATION_KEY, zoomedOut);
