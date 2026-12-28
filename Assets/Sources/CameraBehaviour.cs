@@ -6,6 +6,8 @@ public class CameraBehaviour : MonoBehaviour
 {
     public enum CameraState { CloseUp, ZoomedOut }
 
+    [SerializeField] private CameraState _currentState = CameraState.CloseUp;
+
     [Header("References")]
     [SerializeField] private PlayerInput _input;
     [SerializeField] private Transform _point1;
@@ -22,7 +24,6 @@ public class CameraBehaviour : MonoBehaviour
     private float _yaw;
     private float _pitch;
     private bool _isTransitioning;
-    private CameraState _currentState = CameraState.CloseUp;
 
     private Tween _rotationTween;
     private Tween _positionTween;
